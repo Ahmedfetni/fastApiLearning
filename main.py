@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+import sechemas
 
 # this is the tresting database 
 fakeDatabase = {
@@ -13,13 +14,15 @@ app = FastAPI()
 async def root():
     return {'message':'hello'}
 
+@app.post("/")
+async def addItem(item: sechemas.Item):
+    newID = len(fakeDatabase.keys()) + 1
+    fakeDatabase[newID] = {"task": item.task}
+    return fakeDatabase
+
 
 @app.get("/{id}")
 async def getItem(id: int):
     return fakeDatabase[id]
 
-@app.post("/")
-async def addItem(task: str):
-    newID = len(fakeDatabase.keys()) + 1
-    fakeDatabase[newID] = {"task": task}
-    return fakeDatabase
+

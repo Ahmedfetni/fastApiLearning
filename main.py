@@ -5,7 +5,7 @@ import sechemas
 fakeDatabase = {
     1: {'task': 'Clean Car'},
     2: {'task': 'write blog'},
-    3: {'tasl': 'start a stram'},
+    3: {'task': 'start a stram'},
 }
 
 app = FastAPI()
@@ -36,6 +36,5 @@ async def getItem(id: int):
 @app.put("/{id}")
 
 def updateItem(id: int, item:sechemas.Item):
-    breakpoint()
     fakeDatabase[id]['task'] = item.task
     return fakeDatabase
